@@ -1,0 +1,65 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="Proyecto_Zofra.MasterPages.Site" %>
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema Firmador - ZOFRATACNA</title>
+    <!-- Aquí luego el INT-4 agregará el CSS (Content/css/estilos.css) -->
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+    <style>
+        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; background-color: #f0f2f5; color: #333; }
+        .header-top { background: linear-gradient(90deg, #0b3d91 0%, #1a52b8 100%); color: white; padding: 15px 30px; display:flex; justify-content:space-between; align-items:center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .header-top h2 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: 0.5px; }
+        .usuario-info { font-size: 14px; background: rgba(255,255,255,0.1); padding: 5px 15px; border-radius: 20px; }
+        .nav-menu { background-color: #ffffff; padding: 0 30px; border-bottom: 1px solid #ddd; display: flex; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .nav-menu a, .nav-menu input[type=submit], .nav-menu .link-btn { padding: 15px 20px; text-decoration: none; color: #555; font-weight: 600; font-size: 14px; border-bottom: 3px solid transparent; transition: all 0.3s ease; display: inline-block; }
+        .nav-menu a:hover { color: #0b3d91; border-bottom: 3px solid #0b3d91; background-color: #f8f9fa; }
+        .right-nav { margin-left: auto; }
+        .btn-logout { color: #e74c3c !important; }
+        .btn-logout:hover { border-bottom-color: #e74c3c !important; background-color: #fdf0ed !important; }
+        .container { padding: 30px; width: 90%; max-width: 1200px; margin: 30px auto; background-color: white; border-radius: 8px; min-height: 70vh; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+
+        /* Utilidades globales */
+        .page-title { margin-top: 0; color: #0b3d91; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 25px; }
+        .card { border: 1px solid #e0e0e0; border-radius: 6px; padding: 20px; margin-bottom: 20px; background-color:#fff; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 5px; color: #444; }
+        .form-control { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .btn { background-color: #0b3d91; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .btn:hover { background-color: #082d6b; }
+        .table-modern { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .table-modern th, .table-modern td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; }
+        .table-modern th { background-color: #f8f9fa; color: #333; font-weight: 600; }
+        .table-modern tr:hover { background-color: #f4f6f8; }
+        .badge { padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; color: #fff; background-color: #27ae60; }
+    </style>
+</head>
+<body>
+    <form id="frmPrincipal" runat="server">
+        <!-- HEADER (INT-3) -->
+        <header class="header-top">
+            <h2>ZOFRATACNA - Firmador Digital</h2>
+            <div class="usuario-info">
+                ?? <asp:Label ID="lblUsuarioMenu" runat="server" Font-Bold="true"></asp:Label> 
+                [<asp:Label ID="lblRolMenu" runat="server"></asp:Label>]
+            </div>
+        </header>
+
+        <!-- MENU (INT-3) -->
+        <nav class="nav-menu">
+            <asp:HyperLink ID="lnkBandeja" runat="server" NavigateUrl="~/Pages/Bandeja/Bandeja.aspx">Bandeja de Trabajo</asp:HyperLink>
+            <asp:HyperLink ID="lnkRegistro" runat="server" NavigateUrl="~/Pages/Documento/RegistrarDocumento.aspx" Visible="false">Registrar Documento</asp:HyperLink>
+            <asp:HyperLink ID="lnkAdmin" runat="server" NavigateUrl="~/Pages/Admin/ReporteAuditoria.aspx" Visible="false">Auditoría</asp:HyperLink>
+            <div class="right-nav">
+                <asp:LinkButton ID="cmdSalir" runat="server" OnClick="cmdSalir_Click" CausesValidation="false" CssClass="link-btn btn-logout">Cerrar Sesión</asp:LinkButton>
+            </div>
+        </nav>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="container">
+            <asp:ContentPlaceHolder ID="cphPrincipal" runat="server"></asp:ContentPlaceHolder>
+        </main>
+    </form>
+</body>
+</html>
