@@ -71,7 +71,10 @@
     <Content Include="Pages\Admin\ReporteAuditoria.aspx" />
     <Content Include="Pages\Auth\Login.aspx" />
     <Content Include="Pages\Bandeja\Bandeja.aspx" />
+    <Content Include="Pages\Documento\DetalleDocumento.aspx" />
     <Content Include="Pages\Documento\RegistrarDocumento.aspx" />
+    <Content Include="Pages\Firma\FirmarDocumento.aspx" />
+    <Content Include="Pages\Revision\RevisarDocumento.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -106,8 +109,20 @@
       <DependentUpon>Bandeja.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="Pages\Documento\DetalleDocumento.aspx.cs">
+      <DependentUpon>DetalleDocumento.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="Pages\Documento\RegistrarDocumento.aspx.cs">
       <DependentUpon>RegistrarDocumento.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Firma\FirmarDocumento.aspx.cs">
+      <DependentUpon>FirmarDocumento.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Revision\RevisarDocumento.aspx.cs">
+      <DependentUpon>RevisarDocumento.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -124,7 +139,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Models\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
